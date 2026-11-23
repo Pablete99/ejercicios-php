@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 20C Calculadora - Pablo González González</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary">
+
+    <div class="container my-5" style="max-width: 500px;">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-header bg-dark text-white text-center py-3 rounded-top-4">
+                <h2 class="h4 mb-0 fw-bold">Calculadora con Operación Obligatoria</h2>
+            </div>
+
+            <div class="card-body p-4">
+                <form id="formCalc20" action="ejercicio10b.php" method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="num1" class="form-label fw-semibold">Primer número</label>
+                        <input type="text" class="form-control" id="num1" name="num1">
+                        <div class="invalid-feedback">Introduce un número válido.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="operador" class="form-label fw-semibold">Operación</label>
+                        <!-- Falsa opción con value="0" -->
+                        <select class="form-select" id="operador" name="operador">
+                            <option value="0" selected>Selecciona operación...</option>
+                            <option value="+">Sumar (+)</option>
+                            <option value="-">Restar (-)</option>
+                            <option value="*">Multiplicar (*)</option>
+                            <option value="/">Dividir (/)</option>
+                            <option value="%">Módulo (%)</option>
+                        </select>
+                        <div class="invalid-feedback">Debes desplegar y elegir una operación válida.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="num2" class="form-label fw-semibold">Segundo número</label>
+                        <input type="text" class="form-control" id="num2" name="num2">
+                        <div class="invalid-feedback">Introduce un número válido.</div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold">Calcular</button>
+                        <a href="ejercicio20a.html" class="btn btn-outline-secondary btn-sm">← Volver al Conversor Ej. 20</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('formCalc20');
+            const n1 = document.getElementById('num1');
+            const n2 = document.getElementById('num2');
+            const op = document.getElementById('operador');
+            const permitidos = ['+', '-', '*', '/', '%'];
+
+            function validarNum(input) {
+                const val = input.value.trim().replace(',', '.');
+                input.value = val;
+                const ok = val !== '' && !isNaN(val) && isFinite(Number(val));
+                input.classList.toggle('is-valid', ok);
+                input.classList.toggle('is-invalid', !ok);
+                return ok;
+            }
+
+            function validarOp() {
+                const ok = permitidos.includes(op.value);
+                op.classList.toggle('is-valid', ok);
+                op.classList.toggle('is-invalid', !ok);
+                return ok;
+            }
+
+            n1.addEventListener('input', () => validarNum(n1));
+            n2.addEventListener('input', () => validarNum(n2));
+            op.addEventListener('change', validarOp);
+
+            form.addEventListener('submit', (e) => {
+                if (!validarNum(n1) || !validarNum(n2) || !validarOp()) e.preventDefault();
+            });
+        });
+    </script>
+
+</body>
+</html>
