@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5A - Pablo González González</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-body-tertiary">
+
+    <div class="container my-5" style="max-width: 600px;">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+                <h2 class="h4 mb-0 fw-bold">Calificación por Rúbrica + Validación JS</h2>
+            </div>
+
+            <div class="card-body p-4">
+                <!-- Contenedor oculto para mostrar errores de JavaScript -->
+                <div id="alertaError" class="alert alert-danger d-none" role="alert"></div>
+
+                <!-- novalidate desactiva los globos por defecto del navegador para que mande nuestro JS -->
+                <form id="formCalificacion" action="ejercicio5b.php" method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label fw-semibold">Nombre de la persona</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" minlength="3" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold">Correo electrónico</label>
+                        <input type="email" class="form-control" id="correo" name="correo" required>
+                    </div>
+
+                    <!-- NUEVO: Selector de tipo de documento -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-5">
+                            <label for="tipoDoc" class="form-label fw-semibold">Tipo de documento</label>
+                            <select class="form-select" id="tipoDoc" name="tipoDoc" required>
+                                <option value="dni" selected>DNI</option>
+                                <option value="nie">NIE</option>
+                                <option value="tie">TIE</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-7">
+                            <label for="numDoc" id="labelNumDoc" class="form-label fw-semibold">Número de DNI</label>
+                            <input type="text" class="form-control text-uppercase" id="numDoc" name="numDoc" placeholder="Ej: 12345678Z" maxlength="9" required>
+                        </div>
+                    </div>
+
+                    <!-- NUEVO: Campo exclusivo para TIE (oculto por defecto) -->
+                    <div class="mb-4 d-none" id="bloqueSoporte">
+                        <label for="numSoporte" class="form-label fw-semibold">Número de soporte (TIE)</label>
+                        <input type="text" class="form-control text-uppercase" id="numSoporte" name="numSoporte" placeholder="Ej: E00235566" maxlength="9">
+                        <div class="form-text">Debe empezar por E seguido de 8 dígitos.</div>
+                    </div>
+
+                    <h6 class="fw-bold text-secondary border-bottom pb-2 mb-3">Notas por fase (0 - 10)</h6>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <label for="inicial" class="form-label">Inicial (10%)</label>
+                            <input type="number" step="0.01" min="0" max="10" class="form-control" id="inicial" name="inicial" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="primera" class="form-label">Primera (20%)</label>
+                            <input type="number" step="0.01" min="0" max="10" class="form-control" id="primera" name="primera" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="segunda" class="form-label">Segunda (30%)</label>
+                            <input type="number" step="0.01" min="0" max="10" class="form-control" id="segunda" name="segunda" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="tercera" class="form-label">Tercera (40%)</label>
+                            <input type="number" step="0.01" min="0" max="10" class="form-control" id="tercera" name="tercera" required>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold">Calcular Desglose</button>
+                        <a href="index.html" class="btn btn-outline-secondary btn-sm">Volver al índice</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('formCalificacion');
+        const tipoDoc = document.getElementById('tipoDoc');
+        const labelNumDoc = document.getElementById('labelNumDoc');
+        const numDoc = document.getElementById('numDoc');
+        const bloqueSoporte = document.getElementById('bloqueSoporte');
+        const numSoporte = document.getElementById('numSoporte');
+        const alertaError = document.getElementById('alertaError');
+
+        // 1. Cambiar dinámicamente los campos según el documento elegido
+        tipoDoc.addEventListener('change', () => {
+            const tipo = tipoDoc.value;
+            alertaError.classList.add('d-none');
+
+            if (tipo === 'dni') {
+                labelNumDoc.textContent = 'Número de DNI';
+                numDoc.placeholder = 'Ej: 12345678Z';
+                bloqueSoporte.classList.add('d-none');
+                numSoporte.required = false;
+                numSoporte.value = '';
+            } else if (tipo === 'nie') {
+                labelNumDoc.textContent = 'Número de NIE';
+                numDoc.placeholder = 'Ej: X1234567L';
+                bloqueSoporte.classList.add('d-none');
+                numSoporte.required = false;
+                numSoporte.value = '';
+            } else if (tipo === 'tie') {
+                labelNumDoc.textContent = 'Número de NIE (asociado al TIE)';
+                numDoc.placeholder = 'Ej: X1234567L';
+                bloqueSoporte.classList.remove('d-none');
+                numSoporte.required = true;
+            }
+        });
+
+        // 2. Funciones de validación oficial (Ministerio del Interior)
+        function validarDNI(dni) {
+            const regexDNI = /^[0-9]{8}[A-Z]$/;
+            if (!regexDNI.test(dni)) return false;
+
+            const letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
+            const numero = parseInt(dni.substring(0, 8), 10);
+            const letraIntroducida = dni.charAt(8);
+            const letraCorrecta = letras.charAt(numero % 23);
+
+            return letraIntroducida === letraCorrecta;
+        }
+
+        function validarNIE(nie) {
+            const regexNIE = /^[XYZ][0-9]{7}[A-Z]$/;
+            if (!regexNIE.test(nie)) return false;
+
+            // Sustituir X->0, Y->1, Z->2 para calcular el módulo 23
+            let primerCaracter = nie.charAt(0);
+            let prefijo = '0';
+            if (primerCaracter === 'Y') prefijo = '1';
+            if (primerCaracter === 'Z') prefijo = '2';
+
+            const dniEquivalente = prefijo + nie.substring(1);
+            return validarDNI(dniEquivalente);
+        }
+
+        function validarSoporteTIE(soporte) {
+            // Empieza por E seguida de 8 dígitos
+            const regexSoporte = /^E[0-9]{8}$/;
+            return regexSoporte.test(soporte);
+        }
+
+        function validarEmail(email) {
+            const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return regexEmail.test(email);
+        }
+
+        // 3. Interceptar el envío del formulario para validar en JS
+        form.addEventListener('submit', (e) => {
+            let errores = [];
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const tipo = tipoDoc.value;
+            const docValor = numDoc.value.trim().toUpperCase();
+            const soporteValor = numSoporte.value.trim().toUpperCase();
+
+            // Normalizamos a mayúsculas en el input antes de enviar
+            numDoc.value = docValor;
+            numSoporte.value = soporteValor;
+
+            if (nombre.length < 3) {
+                errores.push('El nombre debe tener al menos 3 caracteres.');
+            }
+
+            if (!validarEmail(correo)) {
+                errores.push('El formato del correo electrónico no es válido.');
+            }
+
+            if (tipo === 'dni') {
+                if (!validarDNI(docValor)) {
+                    errores.push('El DNI no es válido (debe tener 8 dígitos y su letra correcta).');
+                }
+            } else if (tipo === 'nie') {
+                if (!validarNIE(docValor)) {
+                    errores.push('El NIE no es válido (X, Y o Z + 7 dígitos + letra correcta).');
+                }
+            } else if (tipo === 'tie') {
+                if (!validarNIE(docValor)) {
+                    errores.push('El NIE asociado al TIE no es válido.');
+                }
+                if (!validarSoporteTIE(soporteValor)) {
+                    errores.push('El número de soporte del TIE debe empezar por E seguido de 8 dígitos (ej: E00235566).');
+                }
+            }
+
+            // Validar que las 4 notas estén rellenas y entre 0 y 10
+            const fases = ['inicial', 'primera', 'segunda', 'tercera'];
+            for (const fase of fases) {
+                const inputNota = document.getElementById(fase);
+                const val = parseFloat(inputNota.value);
+                if (inputNota.value === '' || isNaN(val) || val < 0 || val > 10) {
+                    errores.push(`La nota de la fase "${fase}" debe estar entre 0 y 10.`);
+                }
+            }
+
+            // Si hay errores, detenemos el envío al PHP y mostramos la alerta
+            if (errores.length > 0) {
+                e.preventDefault();
+                alertaError.innerHTML = '<strong>Corrige los siguientes errores:</strong><ul class="mb-0 mt-1">' +
+                    errores.map(err => `<li>${err}</li>`).join('') +
+                    '</ul>';
+                alertaError.classList.remove('d-none');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                alertaError.classList.add('d-none');
+            }
+        });
+    </script>
+
+</body>
+</html>

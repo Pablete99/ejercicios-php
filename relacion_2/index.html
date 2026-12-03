@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relación 2: Bootstrap 5 y Forms - Pablo González</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .exercise-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .exercise-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0.75rem 1.5rem rgba(25, 135, 84, 0.14) !important;
+            border-color: #198754 !important;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="../index.html">
+                <span class="badge bg-primary fs-6">&lt;/&gt;</span>
+                <span>DWES · Pablo González</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuRel2">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuRel2">
+                <ul class="navbar-nav ms-auto gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Super-Index</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../relacion_1/index.html">Relación 1</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-semibold" href="index.html">Relación 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../relacion_3/index.html">Relación 3</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CABECERA -->
+    <header class="bg-success text-white py-4 mb-4 shadow-sm">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-1">
+                            <li class="breadcrumb-item"><a href="../index.html" class="text-white-50 text-decoration-none">Inicio</a></li>
+                            <li class="breadcrumb-item active text-white" aria-current="page">Relación 2</li>
+                        </ol>
+                    </nav>
+                    <h1 class="h2 fw-bold mb-1">Relación 2 · Formularios PHP y Bootstrap 5</h1>
+                    <p class="mb-0 text-white-50">Componentes visuales, tablas dinámicas y formularios GET/POST (20 ejercicios)</p>
+                </div>
+                <a href="../index.html" class="btn btn-light text-success fw-semibold align-self-start align-self-md-center">
+                    <i class="bi bi-arrow-left me-1"></i> Volver al Portal
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BUSCADOR Y GRID -->
+    <main class="container mb-5">
+        <div class="row mb-4 align-items-center g-2">
+            <div class="col-md-7">
+                <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2">
+                    <i class="bi bi-folder2 me-1"></i> Subcarpeta: <code>INTRODUCIENDO BOOTSTRAP 5/</code>
+                </span>
+            </div>
+            <div class="col-md-5">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" id="buscador" class="form-control border-start-0" placeholder="Filtrar ejercicio por número o nombre...">
+                </div>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-3" id="listaEjercicios">
+            <!-- Ejercicio 1 -->
+            <div class="col item-ejercicio">
+                <a href="ejercicio1.php" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 01</span>
+                            <span class="badge text-bg-light border">PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Calculadora Básica PHP (GET / POST)</h6>
+                        <small class="text-muted mt-auto font-monospace">ejercicio1.php</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 2 -->
+            <div class="col item-ejercicio">
+                <a href="INTRODUCIENDO BOOTSTRAP 5/ejercicio2.php" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 02</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis border">BS5</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Índice Relación 1 con Bootstrap 5</h6>
+                        <small class="text-muted mt-auto font-monospace">INTRODUCIENDO BOOTSTRAP 5/ejercicio2.php</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 3 -->
+            <div class="col item-ejercicio">
+                <a href="../index.html" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 03</span>
+                            <span class="badge bg-dark">Portal</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Super-Index de Relaciones</h6>
+                        <small class="text-muted mt-auto font-monospace">../index.html</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 4 -->
+            <div class="col item-ejercicio">
+                <a href="INTRODUCIENDO BOOTSTRAP 5/ejercicio4.php" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 04</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis border">BS5</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Array Constante con Listas Bootstrap 5</h6>
+                        <small class="text-muted mt-auto font-monospace">INTRODUCIENDO BOOTSTRAP 5/ejercicio4.php</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 5 -->
+            <div class="col item-ejercicio">
+                <a href="INTRODUCIENDO BOOTSTRAP 5/ejercicio5.php" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 05</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis border">BS5</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Array Asociativo, Tabla y Componentes</h6>
+                        <small class="text-muted mt-auto font-monospace">INTRODUCIENDO BOOTSTRAP 5/ejercicio5.php</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 6 -->
+            <div class="col item-ejercicio">
+                <a href="INTRODUCIENDO BOOTSTRAP 5/ejercicio6.php" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 06</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis border">BS5</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Listado de Personas (Estilo Mockaroo)</h6>
+                        <small class="text-muted mt-auto font-monospace">INTRODUCIENDO BOOTSTRAP 5/ejercicio6.php</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 7 -->
+            <div class="col item-ejercicio">
+                <a href="INTRODUCIENDO BOOTSTRAP 5/ejercicio7.php" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 07</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis border">BS5</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Formulario de 2 Números con Bootstrap 5</h6>
+                        <small class="text-muted mt-auto font-monospace">INTRODUCIENDO BOOTSTRAP 5/ejercicio7.php</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 8 -->
+            <div class="col item-ejercicio">
+                <a href="INTRODUCIENDO BOOTSTRAP 5/ejercicio8.php" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 08</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis border">BS5</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Calculadora Estilizada + Validación HTML</h6>
+                        <small class="text-muted mt-auto font-monospace">INTRODUCIENDO BOOTSTRAP 5/ejercicio8.php</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 9 -->
+            <div class="col item-ejercicio">
+                <a href="ejercicio9.php" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 09</span>
+                            <span class="badge text-bg-light border">PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Práctica 9 · Formularios</h6>
+                        <small class="text-muted mt-auto font-monospace">ejercicio9.php</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 10 (A + B) -->
+            <div class="col item-ejercicio">
+                <div class="card h-100 text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 10</span>
+                            <span class="badge bg-info-subtle text-info-emphasis border">HTML + PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-2">Práctica 10 · Vista y Proceso</h6>
+                        <div class="d-grid gap-1 mt-auto">
+                            <a href="ejercicio10A.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio10A.html
+                            </a>
+                            <a href="ejercicio10B.php" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-php text-primary me-1"></i>ejercicio10B.php
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 11 (A + B) -->
+            <div class="col item-ejercicio">
+                <div class="card h-100 text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 11</span>
+                            <span class="badge bg-info-subtle text-info-emphasis border">HTML + PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-2">Práctica 11 · Vista y Proceso</h6>
+                        <div class="d-grid gap-1 mt-auto">
+                            <a href="ejercicio11A.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio11A.html
+                            </a>
+                            <a href="ejercicio11B.php" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-php text-primary me-1"></i>ejercicio11B.php
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 12 (a + b) -->
+            <div class="col item-ejercicio">
+                <div class="card h-100 text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 12</span>
+                            <span class="badge bg-info-subtle text-info-emphasis border">HTML + PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-2">Práctica 12 · Vista y Proceso</h6>
+                        <div class="d-grid gap-1 mt-auto">
+                            <a href="ejercicio12a.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio12a.html
+                            </a>
+                            <a href="ejercicio12b.php" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-php text-primary me-1"></i>ejercicio12b.php
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 13 -->
+            <div class="col item-ejercicio">
+                <a href="ejercicio13.html" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 13</span>
+                            <span class="badge bg-danger-subtle text-danger-emphasis border">HTML</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Práctica 13 · Formulario HTML</h6>
+                        <small class="text-muted mt-auto font-monospace">ejercicio13.html</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 14 (a + b) -->
+            <div class="col item-ejercicio">
+                <div class="card h-100 text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 14</span>
+                            <span class="badge bg-info-subtle text-info-emphasis border">HTML + PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-2">Práctica 14 · Vista y Proceso</h6>
+                        <div class="d-grid gap-1 mt-auto">
+                            <a href="ejercicio14a.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio14a.html
+                            </a>
+                            <a href="ejercicio14b.php" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-php text-primary me-1"></i>ejercicio14b.php
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 15 -->
+            <div class="col item-ejercicio">
+                <a href="ejercicio15.php" class="card h-100 text-decoration-none text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 15</span>
+                            <span class="badge text-bg-light border">PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">Práctica 15 · Formularios</h6>
+                        <small class="text-muted mt-auto font-monospace">ejercicio15.php</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ejercicio 16 (a + b) -->
+            <div class="col item-ejercicio">
+                <div class="card h-100 text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 16</span>
+                            <span class="badge bg-info-subtle text-info-emphasis border">HTML + PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-2">Práctica 16 · Vista y Proceso</h6>
+                        <div class="d-grid gap-1 mt-auto">
+                            <a href="ejercicio16a.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio16a.html
+                            </a>
+                            <a href="ejercicio16b.php" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-php text-primary me-1"></i>ejercicio16b.php
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 17 (a + b) -->
+            <div class="col item-ejercicio">
+                <div class="card h-100 text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 17</span>
+                            <span class="badge bg-info-subtle text-info-emphasis border">HTML + PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-2">Práctica 17 · Vista y Proceso</h6>
+                        <div class="d-grid gap-1 mt-auto">
+                            <a href="ejercicio17a.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio17a.html
+                            </a>
+                            <a href="ejercicio17b.php" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-php text-primary me-1"></i>ejercicio17b.php
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 18 (a + b) -->
+            <div class="col item-ejercicio">
+                <div class="card h-100 text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 18</span>
+                            <span class="badge bg-info-subtle text-info-emphasis border">HTML + PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-2">Práctica 18 · Vista y Proceso</h6>
+                        <div class="d-grid gap-1 mt-auto">
+                            <a href="ejercicio18a.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio18a.html
+                            </a>
+                            <a href="ejercicio18b.php" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-php text-primary me-1"></i>ejercicio18b.php
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 19 (a + b) -->
+            <div class="col item-ejercicio">
+                <div class="card h-100 text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 19</span>
+                            <span class="badge bg-info-subtle text-info-emphasis border">HTML + PHP</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-2">Práctica 19 · Vista y Proceso</h6>
+                        <div class="d-grid gap-1 mt-auto">
+                            <a href="ejercicio19a.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio19a.html
+                            </a>
+                            <a href="ejercicio19b.php" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-php text-primary me-1"></i>ejercicio19b.php
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio 20 (a + b + c) -->
+            <div class="col item-ejercicio">
+                <div class="card h-100 text-dark border shadow-sm rounded-3 exercise-card">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success rounded-pill">Ejercicio 20</span>
+                            <span class="badge bg-info-subtle text-info-emphasis border">3 Archivos</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-2">Práctica 20 · Vista y Proceso</h6>
+                        <div class="d-grid gap-1 mt-auto">
+                            <a href="ejercicio20a.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio20a.html
+                            </a>
+                            <a href="ejercicio20b.php" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-php text-primary me-1"></i>ejercicio20b.php
+                            </a>
+                            <a href="ejercicio20c.html" class="btn btn-sm btn-outline-success text-start font-monospace">
+                                <i class="bi bi-filetype-html text-danger me-1"></i>ejercicio20c.html
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white-50 py-3 mt-auto">
+        <div class="container text-center">
+            <small>Pablo González González — 2º DAW · IES Playamar</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('buscador').addEventListener('input', function () {
+            const filtro = this.value.toLowerCase();
+            document.querySelectorAll('.item-ejercicio').forEach(card => {
+                card.style.display = card.textContent.toLowerCase().includes(filtro) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
